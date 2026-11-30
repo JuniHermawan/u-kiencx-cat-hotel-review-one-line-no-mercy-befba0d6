@@ -16,6 +16,12 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 159:
+        raise ValueError(
+            "review line must be 1-159 characters, got %d" % len(LINE)
+        )
+    if LINE.strip() == "" or "\n" in LINE:
+        raise ValueError("review line must be one non-blank line")
     output_dir = (
         os.environ.get("MAKEFUN_OUTPUT_DIR")
         or os.environ.get("OUTPUT_DIR")
